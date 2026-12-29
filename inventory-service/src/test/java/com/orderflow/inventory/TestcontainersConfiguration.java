@@ -14,7 +14,9 @@ class TestcontainersConfiguration {
 	@Bean
 	@ServiceConnection
 	KafkaContainer kafkaContainer() {
-		return new KafkaContainer(DockerImageName.parse("apache/kafka-native:4.1.0"));
+		return new KafkaContainer(DockerImageName.parse("apache/kafka:4.1.0"))
+				.withEnv("KAFKA_HEAP_OPTS", "-Xms256m -Xmx512m")
+				.withStartupTimeout(java.time.Duration.ofMinutes(3));
 	}
 
 	@Bean
