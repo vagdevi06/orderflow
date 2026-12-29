@@ -14,3 +14,9 @@ spring:
       ddl-auto: validate
   kafka:
     bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    consumer:
+      group-id: order-service
+      auto-offset-reset: earliest
+
+inventory:
+  url: ${INVENTORY_URL:http://localhost:8082}
