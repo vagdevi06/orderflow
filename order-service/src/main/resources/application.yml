@@ -17,6 +17,8 @@ spring:
     consumer:
       group-id: order-service
       auto-offset-reset: earliest
+      properties:
+        metadata.max.age.ms: 10000
 
 inventory:
   url: ${INVENTORY_URL:http://localhost:8082}

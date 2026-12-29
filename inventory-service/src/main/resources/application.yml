@@ -25,3 +25,5 @@ spring:
     consumer:
       group-id: inventory-service
       auto-offset-reset: earliest
+      properties:
+        metadata.max.age.ms: 10000
