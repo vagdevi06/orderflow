@@ -1,5 +1,6 @@
 package com.orderflow.order;
 
+import com.orderflow.order.outbox.Outbox;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -14,10 +15,12 @@ public class OrderService {
 
     private final OrderRepository orders;
     private final ProductCatalog catalog;
+    private final Outbox outbox;
 
-    public OrderService(OrderRepository orders, ProductCatalog catalog) {
+    public OrderService(OrderRepository orders, ProductCatalog catalog, Outbox outbox) {
         this.orders = orders;
         this.catalog = catalog;
+        this.outbox = outbox;
     }
 
     @Transactional
@@ -35,6 +38,9 @@ public class OrderService {
             order.addItem(product.id(), product.name(), product.price(), quantity);
         });
         orders.save(order);
+
+        // Saved in the same transaction as the order: both are stored, or neither is.
+        outbox.add(MessagingConfig.ORDER_CREATED, order.getId().toString(), OrderCreatedEvent.from(order));
         return OrderResponse.from(order);
     }
 
